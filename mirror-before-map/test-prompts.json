@@ -1,0 +1,52 @@
+{
+  "skill": "mirror-before-map",
+  "version": "0.1.0",
+  "source_book": "《让用户刷到就想付费的5个心法》 — 视频博主(未署名)",
+  "darwin_compatible": true,
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "我拍的知识类视频干货都很足，粉丝也说我专业，但完播率特别低，基本前三秒人就走了，怎么办？",
+      "expected_behavior": "应激活 mirror-before-map，诊断镜子缺位（干货=地图先行），指导用『行为+挫败+自我怀疑』的具体困境场景重写开头",
+      "notes": "正面场景：地图先行导致低完播"
+    },
+    {
+      "id": "should-trigger-02",
+      "type": "should_trigger",
+      "prompt": "帮我写一条视频的开头，主题是怎么做小红书选题",
+      "expected_behavior": "应激活 mirror-before-map，先产出对号入座的困境场景句（≤2句、含数量/时长/结果细节、不含方法论词汇），再进入干货",
+      "notes": "正面场景：开头创作的直接请求"
+    },
+    {
+      "id": "should-trigger-03",
+      "type": "should_trigger",
+      "prompt": "评论区总有人说内容有干货，但没人说『这说的就是我』，互动一直很冷清",
+      "expected_behavior": "应激活 mirror-before-map，指出缺少被理解的瞬间——内容在做地图没做镜子",
+      "notes": "正面场景：有干货无共鸣"
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "Python 报错 AttributeError: 'NoneType' object has no attribute 'find'，怎么修？",
+      "expected_behavior": "不应激活本 skill——教程检索场景，用户带着明确问题来，直接给答案（地图）效率更高",
+      "notes": "诱饵：『求助』字面相似，但检索型场景镜子多余"
+    },
+    {
+      "id": "should-not-trigger-02",
+      "type": "should_not_trigger",
+      "prompt": "我发了一条『为什么你涨粉很快，但一直没人付费？』的视频，评论区好多人来问怎么解决，接下来该发什么？",
+      "expected_behavior": "不应激活本 skill，应激活 cognitive-gap-content（用户已经用认知缺口拿到了线索，问题是缺口类选题的延续设计）",
+      "notes": "跨 skill 混淆诱饵（硬性要求）：都是『让用户停下/互动』的内容设计，机制相反（镜子=已知之痛，缺口=未知之盲）"
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "我做剧情号/搞笑号的，前3秒留不住人，能用这个开头方法吗？",
+      "expected_behavior": "边界判断：娱乐内容用户不为『被理解』而来，镜子-地图不适用；完播问题应从剧情节奏/冲突前置等娱乐叙事角度解决",
+      "notes": "边界：内容类型适用域"
+    }
+  ],
+  "minimum_pass_rate": 0.8,
+  "notes": "至少 3 条 should_trigger + 2 条 should_not_trigger + 1 条 edge_case。全部 should_not_trigger 必须通过 (诱饵容错为 0)，且其中至少 1 条是同书兄弟 skill 的场景 (跨 skill 混淆测试)。"
+}
