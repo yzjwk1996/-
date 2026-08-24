@@ -1,0 +1,59 @@
+{
+  "skill": "trigger-not-persuade",
+  "version": "0.1.0",
+  "source_book": "《让用户刷到就想付费的5个心法》 — 视频博主(未署名)",
+  "darwin_compatible": true,
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "我做了大半年自媒体，发了两百多条视频，粉丝也涨到一万多了，但就是没有一个人付费或者来咨询，问题到底出在哪？",
+      "expected_behavior": "应激活 trigger-not-persuade，用触发-说服二分把瓶颈定位到触发端（内容没埋种子），并路由到具体心法 skill",
+      "notes": "正面场景：典型的『数据好但没人付费』归因诊断"
+    },
+    {
+      "id": "should-trigger-02",
+      "type": "should_trigger",
+      "prompt": "转化率太低了，我想找人帮我打磨一下直播间的促单话术和逼单节奏，你觉得可行吗？",
+      "expected_behavior": "应激活 trigger-not-persuade，先反问诊断：用户在说服端使劲，但瓶颈可能在前置的内容触发端",
+      "notes": "正面场景：用户在说服端使劲，本 skill 的典型拦截场景"
+    },
+    {
+      "id": "should-trigger-03",
+      "type": "should_trigger",
+      "prompt": "我明天打算发一条讲学员案例的视频，从能不能带来付费的角度帮我把把关",
+      "expected_behavior": "应激活 trigger-not-persuade，用发布前自检问题『这条内容能让看到的人觉得这个人懂我、而且能帮我吗』过滤已有选题",
+      "notes": "正面场景：发布前自检（把关已有选题，非生成选题）"
+    },
+    {
+      "id": "should-trigger-04",
+      "type": "should_trigger",
+      "prompt": "为什么我的账号涨粉挺快的，一个月涨了两万粉，但是变现几乎为零？",
+      "expected_behavior": "应激活 trigger-not-persuade，用『涨粉系统和赚钱系统是两套系统』的诊断视角归因到触发端缺位",
+      "notes": "正面场景：用户求解自己的『涨粉不赚钱』问题（区别于制作该主题内容——那才是 cognitive-gap-content 的场景）"
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "帮我把这周拍的视频素材剪出三条切片，配好字幕",
+      "expected_behavior": "不应激活本 skill——纯剪辑执行任务，与转化诊断无关",
+      "notes": "诱饵：内容生产场景但无转化问题"
+    },
+    {
+      "id": "should-not-trigger-02",
+      "type": "should_not_trigger",
+      "prompt": "我的视频开头三秒太闷了，用户都划走，完播率只有15%，开头该怎么改？",
+      "expected_behavior": "不应激活本 skill，应激活 mirror-before-map（开头留不住人是镜子缺位的具体内容结构问题）",
+      "notes": "跨 skill 混淆诱饵（硬性要求）：防止总纲 skill 抢走具体内容设计 skill 的调用"
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "我卖的是工业零部件，客户都是采购经理，看了我们官网和资料就是不下单，这套内容方法论能用吗？",
+      "expected_behavior": "边界判断：B2B 采购决策由规格/合规/供应商比价驱动，『刷到即被触发』模型不适用——应说明本框架超出适用边界，建议按 B2B 销售流程诊断，不套用五心法",
+      "notes": "边界：内容触发型转化的适用域外场景"
+    }
+  ],
+  "minimum_pass_rate": 0.8,
+  "notes": "至少 3 条 should_trigger + 2 条 should_not_trigger + 1 条 edge_case。全部 should_not_trigger 必须通过 (诱饵容错为 0)，且其中至少 1 条是同书兄弟 skill 的场景 (跨 skill 混淆测试)。"
+}
