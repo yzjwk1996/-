@@ -1,0 +1,59 @@
+{
+  "skill": "conversion-script-writer",
+  "version": "0.1.0",
+  "source_book": "《获客型短视频》+《让用户刷到就想付费的5个心法》 — 视频博主×2(未署名)",
+  "darwin_compatible": true,
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "我是做少儿编程培训的，想拍一条视频让家长来咨询报名，帮我写个脚本",
+      "expected_behavior": "应激活 conversion-script-writer，产出含问题段（镜子场景+决策成本高的选题）/解法段（误区+思考路径）/方案段（小接口话术）的完整获客脚本，并标注各段意图",
+      "notes": "正面场景：获客脚本创作的直接请求"
+    },
+    {
+      "id": "should-trigger-02",
+      "type": "should_trigger",
+      "prompt": "我发了二十多条教学视频，粉丝说讲得好，但一个咨询都没有，是不是脚本结构的问题？帮我看看怎么改",
+      "expected_behavior": "应激活 conversion-script-writer，诊断教学型内容缺获客设计（标准答案式解法/大而全方案），按三段式重构",
+      "notes": "正面场景：有流量无咨询，脚本结构诊断+重写"
+    },
+    {
+      "id": "should-trigger-03",
+      "type": "should_trigger",
+      "prompt": "我是保险顾问，想拍获客视频。帮我选题：讲'怎么买保险不踩坑'还是'怎么选对保险顾问'？选哪个，为什么？",
+      "expected_behavior": "应激活 conversion-script-writer，用'必须花钱解决/决策成本'判据选题（'怎么选顾问'决策成本高→好选题），并按三段式给脚本框架",
+      "notes": "正面场景：选题判断（c02 案例的迁移应用）"
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "帮我写一条教大家'如何用 Excel 做数据透视表'的完整教程视频脚本，要讲透讲细",
+      "expected_behavior": "不应激活本 skill——明确的教学型内容（用户要讲透完整问题），与获客型'不教学、保留问题'逻辑相反，应走教程类创作流程",
+      "notes": "诱饵：写脚本字面相似，但目标是教学"
+    },
+    {
+      "id": "should-not-trigger-02",
+      "type": "should_not_trigger",
+      "prompt": "我发了一百多条内容但没人付费，问题到底出在哪？是内容问题还是话术问题？",
+      "expected_behavior": "不应激活本 skill，应激活 trigger-not-persuade（总纲归因诊断：触发端 vs 说服端），而非直接进入脚本生产",
+      "notes": "跨包混淆诱饵（硬性要求）：诊断诉求 vs 生产诉求——防止工作流 skill 抢走总纲 skill 的调用"
+    },
+    {
+      "id": "should-not-trigger-03",
+      "type": "should_not_trigger",
+      "prompt": "我的课程成交页写满了课程大纲和价格，用户总说再考虑考虑，帮我重写这个成交页",
+      "expected_behavior": "不应激活本 skill，应激活 identity-over-product（成交页话术框架问题），本 skill 只管内容脚本不管成交页文案",
+      "notes": "跨包混淆诱饵：成交页文案 vs 获客视频脚本"
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "我做二手车生意，拍视频想让客户来店看车。你说首触就要成交，但买车的人都要考虑一两周，怎么破？",
+      "expected_behavior": "边界判断：长决策品类下'首触成交'应降级为'首触建立决策优先权'（进入客户候选池、成为他被同行包围时先想到的人），方案段小接口可改为'免费车况体检预约'式低门槛动作，而非要求当场成交——这是对源案例（二手车比喻本身）局限性的诚实处理",
+      "notes": "边界：长决策品类对首触成交模型的适用性修正"
+    }
+  ],
+  "minimum_pass_rate": 0.8,
+  "notes": "至少 3 条 should_trigger + 2 条 should_not_trigger + 1 条 edge_case。全部 should_not_trigger 必须通过 (诱饵容错为 0)，且其中至少 1 条是同书兄弟 skill 的场景 (跨包混淆测试)。"
+}
